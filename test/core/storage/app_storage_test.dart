@@ -22,6 +22,7 @@ void main() {
     expect(defaults.crtEffect, isTrue);
     expect(defaults.classicLook, isTrue);
     expect(defaults.language, AppLanguage.hr);
+    expect(defaults.controlsSide, AppControlsSide.left);
   });
 
   test('postavke se spremaju i učitavaju iz nove instance', () async {
@@ -35,6 +36,7 @@ void main() {
         crtEffect: false,
         classicLook: false,
         language: AppLanguage.en,
+        controlsSide: AppControlsSide.right,
       ),
     );
 
@@ -46,6 +48,7 @@ void main() {
     expect(reloaded.crtEffect, isFalse);
     expect(reloaded.classicLook, isFalse);
     expect(reloaded.language, AppLanguage.en);
+    expect(reloaded.controlsSide, AppControlsSide.right);
   });
 
   test('neispravne postavke vraćaju zadane vrijednosti', () async {

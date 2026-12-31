@@ -15,6 +15,23 @@ enum AppLanguage {
   }
 }
 
+/// Strana na kojoj su smješteni gumbi PALI i ŠTIT.
+enum AppControlsSide {
+  left('left'),
+  right('right');
+
+  const AppControlsSide(this.code);
+
+  final String code;
+
+  static AppControlsSide fromCode(Object? raw) {
+    for (final value in AppControlsSide.values) {
+      if (value.code == raw) return value;
+    }
+    return AppControlsSide.left;
+  }
+}
+
 /// Korisničke postavke igre.
 class AppSettings {
   const AppSettings({
@@ -25,6 +42,7 @@ class AppSettings {
     this.crtEffect = true,
     this.classicLook = true,
     this.language = AppLanguage.hr,
+    this.controlsSide = AppControlsSide.left,
   });
 
   final bool sound;
@@ -41,6 +59,9 @@ class AppSettings {
   final bool classicLook;
   final AppLanguage language;
 
+  /// Strana na kojoj su gumbi PALI i ŠTIT (zadano lijevo).
+  final AppControlsSide controlsSide;
+
   AppSettings copyWith({
     bool? sound,
     bool? music,
@@ -49,6 +70,7 @@ class AppSettings {
     bool? crtEffect,
     bool? classicLook,
     AppLanguage? language,
+    AppControlsSide? controlsSide,
   }) {
     return AppSettings(
       sound: sound ?? this.sound,
@@ -58,6 +80,7 @@ class AppSettings {
       crtEffect: crtEffect ?? this.crtEffect,
       classicLook: classicLook ?? this.classicLook,
       language: language ?? this.language,
+      controlsSide: controlsSide ?? this.controlsSide,
     );
   }
 
@@ -69,6 +92,7 @@ class AppSettings {
     'crtEffect': crtEffect,
     'classicLook': classicLook,
     'language': language.code,
+    'controlsSide': controlsSide.code,
   };
 
   factory AppSettings.fromJson(Map<String, dynamic> json) => AppSettings(
@@ -79,5 +103,6 @@ class AppSettings {
     crtEffect: json['crtEffect'] as bool? ?? true,
     classicLook: json['classicLook'] as bool? ?? true,
     language: AppLanguage.fromCode(json['language']),
+    controlsSide: AppControlsSide.fromCode(json['controlsSide']),
   );
 }

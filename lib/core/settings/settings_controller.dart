@@ -23,6 +23,7 @@ class SettingsController extends ChangeNotifier {
   bool get crtEffect => _settings.crtEffect;
   bool get classicLook => _settings.classicLook;
   AppLanguage get language => _settings.language;
+  AppControlsSide get controlsSide => _settings.controlsSide;
   Strings get strings => Strings(_settings.language);
 
   Future<void> _apply(AppSettings value) async {
@@ -57,4 +58,7 @@ class SettingsController extends ChangeNotifier {
 
   Future<void> setLanguage(AppLanguage value) =>
       _apply(_settings.copyWith(language: value));
+
+  Future<void> setControlsSide(AppControlsSide value) =>
+      _apply(_settings.copyWith(controlsSide: value));
 }

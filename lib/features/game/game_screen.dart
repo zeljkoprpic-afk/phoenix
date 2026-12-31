@@ -9,6 +9,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../core/audio/audio_service.dart';
 import '../../core/audio/sound_effect.dart';
 import '../../core/i18n/strings.dart';
+import '../../core/settings/app_settings.dart';
 import '../../core/settings/settings_controller.dart';
 import '../../core/storage/app_storage.dart';
 import '../../core/theme/app_theme.dart';
@@ -521,51 +522,63 @@ class _GameScreenState extends State<GameScreen>
         : AppColors.muted;
 
     // Jedna ruka upravlja brodom (povlačenjem po igralištu), a druga je za
-    // PALI i ŠTIT — zato su ta dva gumba zbijena jedan uz drugi na desnoj
-    // strani, dovoljno blizu da ih palac dosegne bez premještanja ruke.
+    // PALI i ŠTIT — zato su ta dva gumba zbijena jedan uz drugi na strani
+    // koju korisnik odabere u postavkama (zadano lijevo).
+    final pauseColumn = Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _CircleIconButton(
+          icon: Icons.pause_rounded,
+          tooltip: strings.pauseTooltip,
+          onTap: _togglePauseFromButton,
+        ),
+        const SizedBox(height: 5),
+        Text(
+          currentLabel,
+          style: TextStyle(
+            fontFamily: 'Orbitron',
+            fontSize: 9.5,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.2,
+            color: currentColor,
+          ),
+        ),
+      ],
+    );
+    final shieldButton = _ShieldButton(
+      engine: _engine,
+      label: strings.shield,
+      onPressed: _engine.pressShield,
+    );
+    final fireButton = _HoldButton(
+      label: strings.fire,
+      icon: Icons.bolt_rounded,
+      accent: AppColors.cyan,
+      size: 80,
+      onChanged: _setPadFire,
+    );
+    final controlsOnLeft = widget.settings.controlsSide == AppControlsSide.left;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
       child: SizedBox(
         height: 92,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _CircleIconButton(
-                  icon: Icons.pause_rounded,
-                  tooltip: strings.pauseTooltip,
-                  onTap: _togglePauseFromButton,
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  currentLabel,
-                  style: TextStyle(
-                    fontFamily: 'Orbitron',
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                    color: currentColor,
-                  ),
-                ),
-              ],
-            ),
-            const Spacer(),
-            _ShieldButton(
-              engine: _engine,
-              label: strings.shield,
-              onPressed: _engine.pressShield,
-            ),
-            const SizedBox(width: 16),
-            _HoldButton(
-              label: strings.fire,
-              icon: Icons.bolt_rounded,
-              accent: AppColors.cyan,
-              size: 80,
-              onChanged: _setPadFire,
-            ),
-          ],
+          children: controlsOnLeft
+              ? [
+                  shieldButton,
+                  const SizedBox(width: 16),
+                  fireButton,
+                  const Spacer(),
+                  pauseColumn,
+                ]
+              : [
+                  pauseColumn,
+                  const Spacer(),
+                  shieldButton,
+                  const SizedBox(width: 16),
+                  fireButton,
+                ],
         ),
       ),
     );

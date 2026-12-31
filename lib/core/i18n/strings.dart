@@ -67,6 +67,13 @@ class Strings {
     'Gumbi PALI i ŠTIT: drži PALI za paljbu, pritisni ŠTIT za štit.',
     'FIRE and SHIELD buttons: hold FIRE to shoot, tap SHIELD to raise the shield.',
   );
+  String get controlsSide => _t('Raspored gumba', 'Button layout');
+  String get controlsSideSub => _t(
+    'Strana na kojoj su gumbi PALI i ŠTIT.',
+    'Side where the FIRE and SHIELD buttons are placed.',
+  );
+  String get controlsSideLeft => _t('Lijevo', 'Left');
+  String get controlsSideRight => _t('Desno', 'Right');
   String get controlKeyboard => _t(
     'Tipkovnica: ← → ili A D za kretanje, Space ili Z za paljbu, Shift ili X za štit, P ili Esc za pauzu.',
     'Keyboard: ← → or A D to move, Space or Z to fire, Shift or X for shield, P or Esc to pause.',

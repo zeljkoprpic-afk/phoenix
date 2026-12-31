@@ -317,7 +317,7 @@ void main() {
     expect(find.byType(GameScreen), findsOneWidget);
   });
 
-  testWidgets('PALI i ŠTIT su zbijeni na desnoj strani za jednu ruku', (
+  testWidgets('PALI i ŠTIT su zadano zbijeni na lijevoj strani', (
     tester,
   ) async {
     await pumpApp(tester, width: 900);
@@ -330,7 +330,35 @@ void main() {
 
     // Dovoljno blizu da ih isti palac dosegne bez premještanja ruke.
     expect((fire.dx - shield.dx).abs(), lessThan(110));
-    // Oba na desnoj strani, desno od gumba za pauzu.
+    // Oba na lijevoj strani.
+    expect(fire.dx, lessThan(450));
+    expect(shield.dx, lessThan(fire.dx));
+  });
+
+  testWidgets('postavka raspored gumba prebacuje PALI i ŠTIT desno', (
+    tester,
+  ) async {
+    final controller = await pumpApp(tester, width: 900);
+
+    await tester.tap(find.text('POSTAVKE'));
+    await pumpRoute(tester);
+
+    expect(find.text('Raspored gumba'), findsOneWidget);
+    expect(controller.controlsSide, AppControlsSide.left);
+
+    await tester.tap(find.text('Desno'));
+    await tester.pump();
+    expect(controller.controlsSide, AppControlsSide.right);
+
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+    await pumpRoute(tester);
+    await tester.tap(find.text('IGRAJ 1 IGRAČA'));
+    await pumpRoute(tester);
+
+    final fire = tester.getCenter(find.text('PALI'));
+    final shield = tester.getCenter(find.text('ŠTIT'));
+
+    expect((fire.dx - shield.dx).abs(), lessThan(110));
     expect(shield.dx, greaterThan(450));
     expect(fire.dx, greaterThan(shield.dx));
   });

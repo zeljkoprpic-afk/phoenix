@@ -122,7 +122,7 @@ Ključne činjenice:
 
 ## 4. Upravljanje
 
-- **Dodir (mobile):** povlačenje prstom lijevo/desno po igralištu pomiče brod (relativno, s osjetljivošću); **SHIELD** i **FIRE** (držanje = ponavljanje) zbijeni su jedan uz drugi na desnoj strani donje trake, da ih druga ruka (palac) dosegne bez premještanja. Gumbi su poluprozirni i ne prekrivaju igralište.
+- **Dodir (mobile):** povlačenje prstom lijevo/desno po igralištu pomiče brod (relativno, s osjetljivošću); **SHIELD** i **FIRE** (držanje = ponavljanje) zbijeni su jedan uz drugi na donjoj traci (zadano lijevo, u postavkama se bira lijevo/desno), da ih druga ruka (palac) dosegne bez premještanja. Gumbi su poluprozirni i ne prekrivaju igralište.
 - **Tipkovnica:** `←`/`→` ili `A`/`D` za kretanje, `Space` ili `Z` za Fire, `Shift` ili `X` za Shield, `P`/`Esc` pauza, `Enter` start/potvrda.
 - **Miš:** povlačenje za kretanje + klik na gumbe (kao u Scrambleu).
 - **Gamepad (opcionalno kasnije):** lijevo/desno + A = Fire, B = Shield.

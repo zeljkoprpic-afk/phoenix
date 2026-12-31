@@ -202,6 +202,94 @@ class SettingsScreen extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.swap_horiz_rounded,
+                                        color: AppColors.cyan,
+                                        size: 22,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              strings.controlsSide,
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w700,
+                                                color: AppColors.text,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              strings.controlsSideSub,
+                                              style: const TextStyle(
+                                                fontSize: 13,
+                                                height: 1.3,
+                                                color: AppColors.muted,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 12),
+                                  SizedBox(
+                                    width: double.infinity,
+                                    child: SegmentedButton<AppControlsSide>(
+                                      segments: [
+                                        ButtonSegment<AppControlsSide>(
+                                          value: AppControlsSide.left,
+                                          label: Text(strings.controlsSideLeft),
+                                          icon: const Icon(
+                                            Icons.align_horizontal_left_rounded,
+                                          ),
+                                        ),
+                                        ButtonSegment<AppControlsSide>(
+                                          value: AppControlsSide.right,
+                                          label: Text(
+                                            strings.controlsSideRight,
+                                          ),
+                                          icon: const Icon(
+                                            Icons
+                                                .align_horizontal_right_rounded,
+                                          ),
+                                        ),
+                                      ],
+                                      selected: {controller.controlsSide},
+                                      showSelectedIcon: false,
+                                      onSelectionChanged: (selection) {
+                                        if (selection.isEmpty) return;
+                                        controller.setControlsSide(
+                                          selection.first,
+                                        );
+                                        AudioService.instance.play(
+                                          SoundEffect.uiClick,
+                                        );
+                                      },
+                                      style: ButtonStyle(
+                                        textStyle: WidgetStateProperty.all(
+                                          const TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  Divider(
+                                    height: 1,
+                                    thickness: 1,
+                                    color: AppColors.surfaceHigh.withValues(
+                                      alpha: 0.8,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 14),
                                   _ControlLine(
                                     icon: Icons.touch_app_rounded,
                                     text: strings.controlTouch,
