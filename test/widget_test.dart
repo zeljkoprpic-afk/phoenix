@@ -317,6 +317,24 @@ void main() {
     expect(find.byType(GameScreen), findsOneWidget);
   });
 
+  testWidgets('PALI i ŠTIT su zbijeni na desnoj strani za jednu ruku', (
+    tester,
+  ) async {
+    await pumpApp(tester, width: 900);
+
+    await tester.tap(find.text('IGRAJ 1 IGRAČA'));
+    await pumpRoute(tester);
+
+    final fire = tester.getCenter(find.text('PALI'));
+    final shield = tester.getCenter(find.text('ŠTIT'));
+
+    // Dovoljno blizu da ih isti palac dosegne bez premještanja ruke.
+    expect((fire.dx - shield.dx).abs(), lessThan(110));
+    // Oba na desnoj strani, desno od gumba za pauzu.
+    expect(shield.dx, greaterThan(450));
+    expect(fire.dx, greaterThan(shield.dx));
+  });
+
   testWidgets('držanje gumba PALI i povlačenje prstom ne ruši igru', (
     tester,
   ) async {

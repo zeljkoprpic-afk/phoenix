@@ -33,6 +33,8 @@ Remake klasične arkadne pucačine **Phoenix** (Amstar / Taito 1980, Centuri 198
 | Nastavak iz pauze | `Enter` | gumb **NASTAVI** |
 | Ispočetka / nakon game overa | `Enter` | gumb **ISPOCETKA** / **NOVA IGRA** |
 
+Gumbi **PALI** i **ŠTIT** zbijeni su jedan uz drugi na desnoj strani donje trake: jednom rukom povlačiš po igralištu i pomičeš brod, a palcem druge ruke držiš PALI i pritisneš ŠTIT.
+
 Pauza radi i tijekom uvodne animacije faze. Na mobitelu je orijentacija zaključana na portret.
 
 ## Pravila

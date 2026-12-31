@@ -520,19 +520,16 @@ class _GameScreenState extends State<GameScreen>
         ? AppColors.pink
         : AppColors.muted;
 
+    // Jedna ruka upravlja brodom (povlačenjem po igralištu), a druga je za
+    // PALI i ŠTIT — zato su ta dva gumba zbijena jedan uz drugi na desnoj
+    // strani, dovoljno blizu da ih palac dosegne bez premještanja ruke.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(22, 4, 22, 10),
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
       child: SizedBox(
         height: 92,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            _ShieldButton(
-              engine: _engine,
-              label: strings.shield,
-              onPressed: _engine.pressShield,
-            ),
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -554,11 +551,18 @@ class _GameScreenState extends State<GameScreen>
                 ),
               ],
             ),
+            const Spacer(),
+            _ShieldButton(
+              engine: _engine,
+              label: strings.shield,
+              onPressed: _engine.pressShield,
+            ),
+            const SizedBox(width: 16),
             _HoldButton(
               label: strings.fire,
               icon: Icons.bolt_rounded,
               accent: AppColors.cyan,
-              size: 86,
+              size: 80,
               onChanged: _setPadFire,
             ),
           ],
@@ -642,8 +646,8 @@ class _ShieldButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 64,
-                  height: 64,
+                  width: 80,
+                  height: 80,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: accent.withValues(alpha: active ? 0.24 : 0.1),
@@ -666,7 +670,7 @@ class _ShieldButton extends StatelessWidget {
                       Icon(
                         Icons.shield_rounded,
                         color: accent.withValues(alpha: usable ? 1 : 0.55),
-                        size: 23,
+                        size: 26,
                       ),
                       const SizedBox(height: 1),
                       Text(
@@ -689,7 +693,7 @@ class _ShieldButton extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 SizedBox(
-                  width: 62,
+                  width: 72,
                   height: 4,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(2),
