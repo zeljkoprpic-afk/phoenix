@@ -16,7 +16,7 @@ class Strings {
   String get start2p => _t('2 IGRAČA', 'START 2 PLAYERS');
   String get history => _t('POVIJEST REZULTATA', 'SCORE HISTORY');
   String get settings => _t('POSTAVKE', 'SETTINGS');
-  String get howTo => _t('KAKO IGRAČ', 'HOW TO PLAY');
+  String get howTo => _t('KAKO IGRATI', 'HOW TO PLAY');
   String get homeHint =>
       _t('POVUCI  •  PALI  •  ŠTIT', 'DRAG  •  FIRE  •  SHIELD');
   String get tagline =>
@@ -139,7 +139,7 @@ class Strings {
   String get mode2p => '2P';
 
   // Kako igrač
-  String get howToTitle => _t('KAKO IGRAČ', 'HOW TO PLAY');
+  String get howToTitle => _t('KAKO IGRATI', 'HOW TO PLAY');
   String get howToSubtitle =>
       _t('SAVJETI ZA PREŽIVLJAVANJE', 'TIPS FOR SURVIVAL');
   String get goalTitle => _t('CILJ', 'GOAL');

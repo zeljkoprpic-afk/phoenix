@@ -19,7 +19,7 @@ Remake klasičnog arkadnog fixed shootera **Phoenix** (Amstar / Taito Japan 1980
 | 3 | **Domena i Android paket** | Domena `phoenix.working-pig.com`; `applicationId` `hr.workingpig.phoenix` |
 | 4 | **Životi i dodatni životi** | **Fiksno kao original:** 3 broda, dodatni životi na 3.000 i 30.000; **bez** podešavanja broja života i pragova u postavkama |
 | 5 | **CRT filter u klasičnom stilu** | **Uključen po defaultu**, može se isključiti |
-| 6 | **Jezik sučelja** | **Oba:** hrvatski (default) + engleski, prekidač u postavkama |
+| 6 | **Jezik sučelja** | **Oba:** engleski (default) + hrvatski, prekidač u postavkama |
 
 Prihvaćene tehničke pretpostavke:
 - aplikacija se gradi u istom stilu kao Scramble (Flutter, web + Android APK, Cloudflare Pages/GitHub Actions);

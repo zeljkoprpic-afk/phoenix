@@ -21,7 +21,7 @@ void main() {
     expect(defaults.haptics, isTrue);
     expect(defaults.crtEffect, isTrue);
     expect(defaults.classicLook, isTrue);
-    expect(defaults.language, AppLanguage.hr);
+    expect(defaults.language, AppLanguage.en);
     expect(defaults.controlsSide, AppControlsSide.left);
   });
 
@@ -35,7 +35,7 @@ void main() {
         haptics: false,
         crtEffect: false,
         classicLook: false,
-        language: AppLanguage.en,
+        language: AppLanguage.hr,
         controlsSide: AppControlsSide.right,
       ),
     );
@@ -47,7 +47,7 @@ void main() {
     expect(reloaded.haptics, isFalse);
     expect(reloaded.crtEffect, isFalse);
     expect(reloaded.classicLook, isFalse);
-    expect(reloaded.language, AppLanguage.en);
+    expect(reloaded.language, AppLanguage.hr);
     expect(reloaded.controlsSide, AppControlsSide.right);
   });
 
@@ -62,7 +62,7 @@ void main() {
     });
     final settings = await AppStorage().loadSettings();
     expect(settings.volume, 1.0);
-    expect(settings.language, AppLanguage.hr);
+    expect(settings.language, AppLanguage.en);
     expect(settings.sound, isTrue);
   });
 

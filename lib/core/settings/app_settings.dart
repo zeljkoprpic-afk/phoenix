@@ -11,7 +11,7 @@ enum AppLanguage {
     for (final value in AppLanguage.values) {
       if (value.code == raw) return value;
     }
-    return AppLanguage.hr;
+    return AppLanguage.en;
   }
 }
 
@@ -41,7 +41,7 @@ class AppSettings {
     this.haptics = true,
     this.crtEffect = true,
     this.classicLook = true,
-    this.language = AppLanguage.hr,
+    this.language = AppLanguage.en,
     this.controlsSide = AppControlsSide.left,
   });
 

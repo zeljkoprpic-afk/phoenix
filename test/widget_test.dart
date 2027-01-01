@@ -18,6 +18,9 @@ void main() {
   Future<SettingsController> pumpApp(
     WidgetTester tester, {
     double width = 900,
+    // Većina testova provjerava hrvatske tekstove; zadani jezik aplikacije
+    // (engleski) zasebno se provjerava u testu ispod.
+    AppSettings initial = const AppSettings(language: AppLanguage.hr),
   }) async {
     // Visoko platno da svi elementi (postavke, upute) budu vidljivi bez
     // skrolanja u testu.
@@ -27,10 +30,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     final storage = AppStorage();
-    final controller = SettingsController(
-      initial: const AppSettings(),
-      storage: storage,
-    );
+    final controller = SettingsController(initial: initial, storage: storage);
     await tester.pumpWidget(PhoenixApp(storage: storage, settings: controller));
     await tester.pump(const Duration(milliseconds: 80));
     await tester.pump();
@@ -56,10 +56,21 @@ void main() {
     expect(find.text('IGRAJ 1 IGRAČA'), findsOneWidget);
     expect(find.text('2 IGRAČA'), findsOneWidget);
     expect(find.text('POVIJEST REZULTATA'), findsOneWidget);
-    expect(find.text('KAKO IGRAČ'), findsOneWidget);
+    expect(find.text('KAKO IGRATI'), findsOneWidget);
     expect(find.text('POSTAVKE'), findsOneWidget);
     expect(find.text('NAJBOLJI REZULTAT'), findsOneWidget);
     expect(find.text('000000'), findsNWidgets(3));
+  });
+
+  testWidgets('zadani jezik sučelja je engleski', (tester) async {
+    final controller = await pumpApp(tester, initial: const AppSettings());
+
+    expect(controller.language, AppLanguage.en);
+    expect(find.text('START 1 PLAYER'), findsOneWidget);
+    expect(find.text('START 2 PLAYERS'), findsOneWidget);
+    expect(find.text('HOW TO PLAY'), findsOneWidget);
+    expect(find.text('SETTINGS'), findsOneWidget);
+    expect(find.text('IGRAJ 1 IGRAČA'), findsNothing);
   });
 
   testWidgets('povijest prikazuje rezultate od najvećeg prema manjem', (
@@ -221,7 +232,7 @@ void main() {
 
   testWidgets('upute za igru prikazuju sve sekcije i bodove', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text('KAKO IGRAČ'));
+    await tester.tap(find.text('KAKO IGRATI'));
     await pumpRoute(tester);
 
     expect(find.text('CILJ'), findsOneWidget);

@@ -18,7 +18,7 @@ Remake klasične arkadne pucačine **Phoenix** (Amstar / Taito 1980, Centuri 198
 - **CRT efekt** (blage scanline linije, vinjeta, sjaj) uključen po defaultu, može se isključiti.
 - **1 igrač i 2 igrača naizmjenično** (P1 igra do game overa, zatim P2).
 - **High score** zasebno za 1P i 2P te **povijest top 20 rezultata** (bodovi, faza, krug, mod, datum).
-- **Dvojezično sučelje**: hrvatski (default) i engleski.
+- **Dvojezično sučelje**: engleski (default) i hrvatski.
 - Zvuk i glazba: generirani chiptune efekti, *Romance de Amor* na početku igre i *Für Elise* nakon završene faze.
 - Radi offline kao PWA zahvaljujući vlastitom service workeru (`web/sw.js`).
 
@@ -90,7 +90,7 @@ Pauza radi i tijekom uvodne animacije faze. Na mobitelu je orijentacija zaključ
 - Vibracija (haptika).
 - Klasični izgled (isključeno = neonski).
 - CRT efekt.
-- Jezik: hrvatski / engleski.
+- Jezik: engleski (default) / hrvatski.
 - Brisanje svih rekorda i povijesti (uz potvrdu) te pregled uputa i podataka o igri.
 
 Broj života i pragovi dodatnih života namjerno **nisu** podesivi — jednaki su originalu.
